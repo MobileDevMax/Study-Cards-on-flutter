@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(StudyCardsApp());
+
+class StudyCardsApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Study Cards',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: CardListScreen(),
+    );
+  }
+}
+
+class StudyCard {
+  final String title;
+  final String description;
+
+  StudyCard({required this.title, required this.description});
+}
+
+final List<StudyCard> studyCards = [
+  StudyCard(
+    title: 'Mathematics',
+    description: 'Learn about algebra, calculus, and geometry.',
+  ),
+  StudyCard(
+    title: 'Physics',
+    description: 'Fundamentals of mechanics and thermodynamics.',
+  ),
+  StudyCard(
+    title: 'Biology',
+    description: 'Cell structure, genetics, and evolution.',
+  ),
+  StudyCard(
+    title: 'Chemistry',
+    description: 'Organic and inorganic chemistry basics.',
+  ),
+  StudyCard(
+    title: 'History',
+    description: 'World history from ancient times to modern period.',
+  ),
+];
+
+class CardListScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Educational Materials'),
+      ),
+      body: ListView.builder(
+        itemCount: studyCards.length,
+        itemBuilder: (context, index) {
+          final card = studyCards[index];
+          return CardItem(card: card);
+        },
+      ),
+    );
+  }
+}
+
+class CardItem extends StatelessWidget {
+  final StudyCard card;
+
+  const CardItem({Key? key, required this.card}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Text(card.title),
+      subtitle: Text(card.description),
+      leading: Icon(Icons.school),
+      trailing: Icon(Icons.arrow_forward),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailScreen(card: card),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class DetailScreen extends StatelessWidget {
+  final StudyCard card;
+
+  const DetailScreen({Key? key, required this.card}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(card.title),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Text(
+          card.description,
+          style: TextStyle(fontSize: 18),
+        ),
+      ),
+    );
+  }
+}
